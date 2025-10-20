@@ -1,0 +1,239 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  :root {
+    --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --primary: rgba(255, 255, 255, 0.1);
+    --text-main: #FFFFFF;
+    --text-light: rgba(255, 255, 255, 0.8);
+    --accent-1: #00F5FF;
+    --accent-2: #FF00F5;
+    --glow-color: #00F5FF;
+  }
+
+  .dark {
+    --background: linear-gradient(135deg, #0F0C29 0%, #302B63 50%, #24243e 100%);
+    --primary: rgba(16, 20, 35, 0.7);
+    --text-main: #FFFFFF;
+    --text-light: rgba(255, 255, 255, 0.7);
+    --accent-1: #00FFFF;
+    --accent-2: #FF10F0;
+    --glow-color: #00FFFF;
+  }
+
+  /* SMOOTH CURSOR STYLES */
+  * {
+    cursor: none !important;
+  }
+
+  @media (max-width: 768px) {
+    * {
+      cursor: auto !important;
+    }
+  }
+
+  body {
+    background: var(--background);
+    color: var(--text-main);
+    overflow-x: hidden;
+    position: relative;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* Ultra Smooth Cursor Ring */
+  .cursor-ring {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--accent-1);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    mix-blend-mode: difference;
+    transition: border-color 0.2s ease;
+  }
+
+  /* Cursor Dot */
+  .cursor-dot {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--accent-2);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    box-shadow: 0 0 10px var(--accent-2);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--accent-1), var(--accent-2));
+    border-radius: 10px;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+  }
+
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.4);
+  }
+
+  /* Neon Text */
+  .neon-text {
+    text-shadow: 
+      0 0 10px var(--accent-1),
+      0 0 20px var(--accent-1),
+      0 0 30px var(--accent-1);
+  }
+
+  /* Holographic Button */
+  .holo-button {
+    position: relative;
+    padding: 12px 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    background: linear-gradient(45deg, var(--accent-1), var(--accent-2), var(--accent-1));
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+    border-radius: 50px;
+    border: none;
+    color: white;
+    box-shadow: 0 4px 15px 0 rgba(31, 38, 135, 0.2);
+    transition: all 0.3s;
+    cursor: pointer !important;
+  }
+
+  .holo-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px 0 rgba(31, 38, 135, 0.4);
+  }
+
+  /* Animations */
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .animate-blob {
+    animation: blob 7s infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Glitch Effect */
+  .glitch {
+    position: relative;
+    font-weight: bold;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .glitch::before {
+    animation: glitch-1 0.5s infinite;
+    color: var(--accent-1);
+    z-index: -1;
+  }
+
+  .glitch::after {
+    animation: glitch-2 0.5s infinite;
+    color: var(--accent-2);
+    z-index: -2;
+  }
+
+  @keyframes glitch-1 {
+    0%, 100% { 
+      clip-path: inset(0 0 0 0); 
+      transform: translate(0); 
+    }
+    20% { 
+      clip-path: inset(20% 0 30% 0); 
+      transform: translate(-2px, 2px); 
+    }
+  }
+
+  @keyframes glitch-2 {
+    0%, 100% { 
+      clip-path: inset(0 0 0 0); 
+      transform: translate(0); 
+    }
+    20% { 
+      clip-path: inset(30% 0 20% 0); 
+      transform: translate(2px, -2px); 
+    }
+  }
+}
+/* ... existing CSS ... */
+
+@layer components {
+  /* ... existing styles ... */
+
+  /* Modal Overlay Scrollbar */
+  .overflow-y-auto::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--accent-1), var(--accent-2));
+    border-radius: 10px;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--accent-2), var(--accent-1));
+  }
+
+  /* Prose styling for modal content */
+  .prose-invert {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .prose-invert p {
+    margin-bottom: 1em;
+  }
+}
